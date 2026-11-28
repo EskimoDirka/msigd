@@ -1,0 +1,32 @@
+# Builds msigd from the EskimoDirka fork, which adds the MSI MPG 491CQP
+# (OLED Care settings) and a udev rule that works without a plugdev group.
+pkgname=msigd-mpg491c-git
+pkgver=r0
+pkgrel=1
+pkgdesc='Control MSI gaming monitors over USB (fork with MPG 491CQP support)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/EskimoDirka/msigd'
+license=('GPL-2.0-only')
+depends=('hidapi' 'libusb')
+makedepends=('git' 'gcc' 'make')
+provides=('msigd')
+conflicts=('msigd' 'msigd-git')
+source=('msigd::git+https://github.com/EskimoDirka/msigd.git#branch=mpg491c')
+sha256sums=('SKIP')
+
+pkgver() {
+  cd msigd
+  printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd msigd
+  make TARGETOS=arch
+}
+
+package() {
+  cd msigd
+  install -Dm755 msigd "$pkgdir/usr/bin/msigd"
+  install -Dm644 udev/70-msi-gaming-device.rules "$pkgdir/usr/lib/udev/rules.d/70-msi-gaming-device.rules"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

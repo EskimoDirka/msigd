@@ -1,0 +1,4 @@
+src/
+pkg/
+msigd/
+*.pkg.tar.zst
