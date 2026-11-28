@@ -11,7 +11,7 @@ depends=('hidapi' 'libusb')
 makedepends=('git' 'gcc' 'make')
 provides=('msigd')
 conflicts=('msigd' 'msigd-git')
-source=('msigd::git+https://github.com/EskimoDirka/msigd.git#branch=mpg491c')
+source=('msigd::git+https://github.com/EskimoDirka/msigd.git#branch=arch-package')
 sha256sums=('SKIP')
 
 pkgver() {
